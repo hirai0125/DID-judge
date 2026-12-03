@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#13242e">
-<meta name="application-name" content="DID判定くん">
-<meta name="apple-mobile-web-app-title" content="DID判定くん">
+<meta name="application-name" content="DID判事くん">
+<meta name="apple-mobile-web-app-title" content="DID判事くん">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>DID判定くん</title>
+<title>DID判事くん</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* VOICE: 現場用の計器。迷わず一目で読める
@@ -102,6 +102,34 @@ body.full .fsbtn{bottom:24px}
 .pin{width:34px;height:44px}
 .leaflet-popup-content{font:14px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;margin:10px 12px}
 .pp b{font-size:16px}.pp .pt{display:inline-block;padding:1px 8px;border-radius:99px;color:#fff;font-weight:700}
+.dipsban{display:flex;align-items:center;gap:12px;margin:0 12px 10px;padding:12px 14px;border-radius:12px;background:#0b5cad;color:#fff;text-decoration:none;box-shadow:0 2px 8px rgba(11,92,173,.35)}
+.dipsban b{display:block;font-size:17px}.dipsban small{display:block;font-size:13px;opacity:.9;line-height:1.4}
+.dipsban .arr{margin-left:auto;font-size:30px;line-height:1}
+.dipsico{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:54px;height:30px;padding:0 6px;border-radius:7px;background:#fff;color:#0b5cad;font:900 14px/1 system-ui,sans-serif;letter-spacing:.04em}
+.dipssec{border:3px solid #0b5cad}
+.dipssec h2{display:flex;align-items:center;gap:8px;color:#0b5cad}
+.dipssec h2 .dipsico{background:#0b5cad;color:#fff}
+@media(prefers-color-scheme:dark){.dipssec h2{color:#8fc1ff}}
+.todips{display:block;width:100%;margin-top:10px;min-height:48px;border:2px solid #fff;border-radius:10px;background:#0b5cad;color:#fff;font:700 16px/1.2 inherit}
+.pp .ppd{display:block;margin-top:6px;width:100%;min-height:36px;border:0;border-radius:8px;background:#0b5cad;color:#fff;font-weight:700}
+.stats h3{font-size:16px;margin:14px 0 4px}
+.pnote{font-size:13px;color:var(--gry);margin:4px 0}
+.inl{display:flex;align-items:center;gap:6px;font-size:15px}.inl input{width:90px;flex:none!important}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.pgrid label{display:flex;flex-direction:column;font-size:13px;gap:2px}
+.pgrid input,.pgrid select{font:16px inherit;min-height:44px;padding:4px 8px;border:1.5px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink)}
+.pchk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:15px;align-items:center}
+.pchk>span{width:100%;font-size:13px;color:var(--gry)}
+.pchk label{display:flex;align-items:center;gap:6px;min-height:36px}
+.pchk input{width:20px;height:20px;accent-color:#d6127e}
+.pout{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.prow{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.prow:last-child{border-bottom:0}.prow b{font-size:13px;color:var(--gry)}.prow div{white-space:pre-wrap;overflow-wrap:anywhere}
+.prow button{min-height:36px;padding:0 10px;font-size:13px;flex:none}
+.prow.warn div{color:#c8102e;font-weight:700}
+.dipsbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:10px;background:#0b5cad;color:#fff;font-weight:700;text-decoration:none;flex:1 1 140px}
+.plist .pi{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.plist .pi span{flex:1}.plist .pi button{min-height:40px;padding:0 10px;flex:none}
 .hint{font-size:13px;color:var(--gry);margin:6px 14px 0}
 .stats{margin:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
 .stats h2{font-size:18px;margin:0 0 8px}
@@ -119,7 +147,7 @@ footer a{color:inherit}
 </style>
 </head>
 <body>
-<header><b>DID判定くん</b><span id="offl" class="offl" hidden>オフライン</span><button id="bInstall" class="inst" hidden>アプリとして追加</button><small id="hdYr">人口集中地区（令和2年国勢調査）判定</small></header>
+<header><b>DID判事くん</b><span id="offl" class="offl" hidden>オフライン</span><button id="bInstall" class="inst" hidden>アプリとして追加</button><small id="hdYr">人口集中地区（令和2年国勢調査）判定</small></header>
 
 <div id="helpDlg" class="dlg" hidden role="dialog" aria-label="インストールのしかた"><div class="dlgbox"><b>ホーム画面にインストールするには</b><p id="helpTxt"></p><button id="helpClose" class="main">閉じる</button></div></div>
 <section id="card" class="card">
@@ -136,6 +164,7 @@ footer a{color:inherit}
     <dt>判定時刻</dt><dd id="dTime">－</dd>
   </dl>
   <div id="note"></div>
+  <button id="bToDips" class="todips" type="button" hidden>この地点でDIPS通報の準備をする　→</button>
 </section>
 
 <div class="years" role="group" aria-label="判定に使うDIDの年">
@@ -147,6 +176,11 @@ footer a{color:inherit}
   <button id="bGps" class="main">現在地で判定</button>
   <button id="bFollow">追跡 OFF</button>
 </div>
+<a href="#planSec" id="dipsBanner" class="dipsban">
+  <span class="dipsico" aria-hidden="true">DIPS</span>
+  <span><b>DIPS通報もここで準備</b><small>飛行範囲を描くと、特定飛行の該当・住所・座標を自動で作成。コピーしてDIPS2.0に貼り付け</small></span>
+  <span class="arr" aria-hidden="true">›</span>
+</a>
 <form id="fSearch" class="srch" autocomplete="off">
   <input id="qSearch" type="search" placeholder="住所・地名・緯度経度（例：34.4579, 135.5642）" aria-label="判定したい地点を検索" enterkeyhint="search">
   <button type="submit">検索して判定</button>
@@ -179,6 +213,56 @@ footer a{color:inherit}
   <h2>表示範囲の集計</h2>
   <div class="btns"><button id="bStat">いま地図に見えている範囲を集計</button></div>
   <div id="stOut"><p class="sml">地図を動かして範囲を決め、ボタンを押してください。年ごとのDID面積、うち工業専用地域、許可が必要なDID、年の間の増減を計算します（概算）。</p></div>
+</section>
+
+<section class="stats dipssec" id="planSec">
+  <h2><span class="dipsico" aria-hidden="true">DIPS</span>DIPS通報の準備（飛行計画メモ）</h2>
+  <p class="pnote">DIPS2.0には外部のアプリから登録する仕組みが公開されていないため、ここで飛行範囲と入力内容をそろえ、DIPSの画面にコピーして貼り付けます。特定飛行の該当（DID・空港等周辺など）は飛行範囲から自動で判定します。</p>
+  <h3>1. 飛行範囲</h3>
+  <div class="setrow">
+    <button id="pCircle" type="button">ピンの周りを円で</button>
+    <label class="inl">半径<input id="pRadius" type="number" min="10" max="5000" step="10" value="100" inputmode="numeric">m</label>
+  </div>
+  <div class="setrow">
+    <button id="pDraw" type="button">地図をタップして範囲を描く</button>
+    <button id="pUndo" type="button" hidden>1点戻す</button>
+    <button id="pDone" type="button" class="main" hidden>描き終える</button>
+  </div>
+  <p id="pAreaInfo" class="pnote">範囲：未設定（先に地図で地点を判定してから「円で」、または「範囲を描く」）</p>
+  <h3>2. 飛行の内容</h3>
+  <div class="pgrid">
+    <label>飛行日<input id="pDate" type="date"></label>
+    <label>開始<input id="pStart" type="time" value="09:00"></label>
+    <label>終了<input id="pEnd" type="time" value="12:00"></label>
+    <label>最大高度（地表から m）<input id="pAlt" type="number" min="1" max="300" value="100" inputmode="numeric"></label>
+    <label>飛行目的<select id="pPurpose"><option>測量</option><option>空撮</option><option>インフラ点検・保守</option><option>設備メンテナンス</option><option>環境調査</option><option>農林水産業</option><option>報道取材</option><option>警備</option><option>事故・災害対応等</option><option>趣味</option><option>研究開発</option><option>その他</option></select></label>
+    <label>許可・承認番号<input id="pPermit" type="text" placeholder="例：P2026…"></label>
+    <label>機体（登録記号）<input id="pReg" type="text" placeholder="例：JU…"></label>
+    <label>操縦者<input id="pPilot" type="text"></label>
+  </div>
+  <div class="pchk">
+    <span>飛行の方法（該当するもの）</span>
+    <label><input type="checkbox" class="pM" value="目視外飛行">目視外</label>
+    <label><input type="checkbox" class="pM" value="夜間飛行">夜間</label>
+    <label><input type="checkbox" class="pM" value="人又は物件から30m未満の飛行">人・物件30m未満</label>
+    <label><input type="checkbox" class="pM" value="催し場所上空の飛行">催し場所</label>
+    <label><input type="checkbox" class="pM" value="危険物の輸送">危険物輸送</label>
+    <label><input type="checkbox" class="pM" value="物件投下">物件投下</label>
+    <label><input type="checkbox" id="pAssist">補助者あり</label>
+  </div>
+  <div class="pchk"><label><input type="checkbox" id="pEmg">緊急用務空域が指定されていないことを確認した（<a href="https://www.mlit.go.jp/koku/koku_tk10_000003.html" target="_blank" rel="noopener">国交省で確認</a>）</label></div>
+  <div class="setrow"><button id="pMake" type="button" class="main">入力内容を作る（範囲を判定）</button></div>
+  <h3>3. DIPSに貼り付ける</h3>
+  <div id="pOut" class="pout"><p class="pnote">「入力内容を作る」を押すと、ここに項目ごとのコピーボタンが並びます。</p></div>
+  <div class="setrow">
+    <button id="pCopyAll" type="button" disabled>全部コピー</button>
+    <button id="pKml" type="button" disabled>範囲をKMLで保存</button>
+    <a class="dipsbtn" href="https://www.ossportal.dips.mlit.go.jp/portal/top/" target="_blank" rel="noopener">DIPS2.0を開く</a>
+  </div>
+  <p class="pnote">DIPSでは「飛行計画の通報・確認へ」→ 地図で範囲を描画します。上の頂点の緯度経度やKML（Googleアース等で表示）を見ながら、同じ範囲を描いてください。</p>
+  <h3>保存した計画</h3>
+  <div class="setrow"><button id="pSave" type="button" disabled>この計画を保存</button></div>
+  <div id="pList" class="plist"></div>
 </section>
 
 <section class="stats">
@@ -488,6 +572,7 @@ async function run(lat, lon, acc, src) {
     }
   } catch (e) { $('dAir').textContent = '空域データを読み込めませんでした'; }
   $('oldyr').textContent = didId === CUR ? '' : yName(didId) + 'の区分で表示中';
+  $('bToDips').hidden = false;
   if (src !== 'GPS' && pinMk) {
     const colors = {in: '#c8102e', out: '#1d7a46', near: '#b26a00', ind: '#1f5fa8', ban: '#5b2955'};
     const k = (card.className.split(' ')[1] || '');
@@ -496,7 +581,9 @@ async function run(lat, lon, acc, src) {
     const d = document.createElement('div'); d.textContent = 'DID：' + $('dDist').textContent;
     const a = document.createElement('div'); a.textContent = '空域：' + $('dAir').textContent;
     const w = document.createElement('div'); w.style.color = '#5b6b74'; w.style.fontSize = '12px'; w.textContent = src + '　' + lat.toFixed(5) + ', ' + lon.toFixed(5);
-    box.append(t, d, a, w);
+    const g = document.createElement('button'); g.type = 'button'; g.className = 'ppd'; g.textContent = 'この地点でDIPS通報の準備 →';
+    g.addEventListener('click', goDips);
+    box.append(t, d, a, w, g);
     pinMk.setPopupContent(box); pinMk.openPopup();
   }
   if (didId !== CUR) $('note').textContent = '※' + yName(didId) + 'の区分で判定しています。現在の飛行許可の要否は' + yName(CUR) + '（現行）の区分で判断します。' + ($('note').textContent ? ' ' + $('note').textContent : '');
@@ -700,6 +787,205 @@ map.on('moveend', airDraw); airDraw(); showAirStat();
 $('bAirRef').addEventListener('click', refreshAir);
 tog($('tAir'), airLayer); $('tAir').addEventListener('change', airDraw);
 
+/* ---------- DIPS通報の準備（飛行計画メモ） ---------- */
+let drawMode = false, planPts = [], planShape = null, planCenter = null, planOut = null;
+const planLayer = L.layerGroup().addTo(map);
+try { $('pDate').value = new Date(Date.now() + 864e5).toISOString().slice(0, 10); } catch (e) {}
+function circlePts(lat, lon, r) {
+  const o = [], ky = 110574, kx = 111320 * Math.cos(lat * Math.PI / 180);
+  for (let i = 0; i < 36; i++) { const a = i / 36 * 2 * Math.PI; o.push([lat + r * Math.sin(a) / ky, lon + r * Math.cos(a) / kx]); }
+  return o;
+}
+function drawPlan() {
+  planLayer.clearLayers();
+  if (planPts.length >= 3 || (drawMode && planPts.length)) {
+    if (planPts.length >= 3) L.polygon(planPts, {color: '#0b5cad', weight: 3, fillColor: '#0b5cad', fillOpacity: .12, interactive: false}).addTo(planLayer);
+    else L.polyline(planPts, {color: '#0b5cad', weight: 3, interactive: false}).addTo(planLayer);
+    if (planShape === 'poly') planPts.forEach(p => L.circleMarker(p, {radius: 5, color: '#fff', weight: 2, fillColor: '#0b5cad', fillOpacity: 1, interactive: false}).addTo(planLayer));
+  }
+  const n = planPts.length;
+  $('pAreaInfo').textContent = !n ? '範囲：未設定' : planShape === 'circle'
+    ? '範囲：半径' + $('pRadius').value + 'mの円（中心 ' + planCenter[0].toFixed(5) + ', ' + planCenter[1].toFixed(5) + '）'
+    : '範囲：多角形（' + n + '点）' + (drawMode ? '　描画中：地図をタップして頂点を追加' : '');
+}
+$('pCircle').addEventListener('click', () => {
+  const p = last ? {lat: last[0], lng: last[1]} : (pinMk ? pinMk.getLatLng() : map.getCenter());
+  planShape = 'circle'; planCenter = [p.lat, p.lng]; drawMode = false; setDrawUi();
+  planPts = circlePts(p.lat, p.lng, Math.max(10, +$('pRadius').value || 100)); drawPlan();
+  map.fitBounds(L.latLngBounds(planPts).pad(.3));
+});
+$('pRadius').addEventListener('change', () => { if (planShape === 'circle') $('pCircle').click(); });
+function setDrawUi() {
+  $('pDraw').hidden = drawMode; $('pUndo').hidden = !drawMode; $('pDone').hidden = !drawMode;
+  $('pDraw').textContent = planShape === 'poly' && planPts.length ? '範囲を描き直す' : '地図をタップして範囲を描く';
+}
+$('pDraw').addEventListener('click', () => {
+  drawMode = true; planShape = 'poly'; planPts = []; planCenter = null; setDrawUi(); drawPlan();
+  if (watchId != null) $('bFollow').click();
+  document.querySelector('.mapwrap').scrollIntoView({behavior: 'smooth', block: 'center'});
+});
+$('pUndo').addEventListener('click', () => { planPts.pop(); drawPlan(); });
+$('pDone').addEventListener('click', () => {
+  if (planPts.length < 3) { $('pAreaInfo').textContent = '3点以上タップしてください'; return; }
+  drawMode = false; setDrawUi();
+  const la = planPts.reduce((s, p) => s + p[0], 0) / planPts.length, lo = planPts.reduce((s, p) => s + p[1], 0) / planPts.length;
+  planCenter = [la, lo]; drawPlan();
+  $('planSec').scrollIntoView({behavior: 'smooth', block: 'start'});
+});
+function inPoly(lat, lon, pts) {
+  let inn = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [yi, xi] = pts[i], [yj, xj] = pts[j];
+    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inn = !inn;
+  }
+  return inn;
+}
+function samplePts(pts) {
+  const la = pts.map(p => p[0]), lo = pts.map(p => p[1]);
+  const [s, n, w, e] = [Math.min(...la), Math.max(...la), Math.min(...lo), Math.max(...lo)];
+  const out = pts.slice();
+  for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++) {
+    const a = s + (n - s) * i / 10, b = w + (e - w) * j / 10;
+    if (inPoly(a, b, pts)) out.push([a, b]);
+  }
+  out.push(planCenter);
+  return out;
+}
+let muniMap = null;
+async function placeName(lat, lon) {
+  try {
+    const r = await (await fetch('https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=' + lat + '&lon=' + lon)).json();
+    const cd = r.results && r.results.muniCd; if (!cd) return '';
+    if (!muniMap) {
+      muniMap = {};
+      const t = await (await fetch('https://maps.gsi.go.jp/js/muni.js')).text();
+      for (const m of t.matchAll(/MUNI_ARRAY\["(\d+)"\]\s*=\s*'([^']*)'/g)) { const a = m[2].split(','); muniMap[m[1]] = (a[1] + a[3]).replace(/[\s　]/g, ''); }
+    }
+    return (muniMap[String(+cd)] || muniMap[cd] || '') + (r.results.lv01Nm && r.results.lv01Nm !== '－' ? r.results.lv01Nm : '');
+  } catch (e) { return ''; }
+}
+async function makePlan() {
+  if (planPts.length < 3) { $('pOut').innerHTML = '<p class="pnote">先に飛行範囲を決めてください（1. 飛行範囲）。</p>'; return; }
+  if (drawMode) $('pDone').click();
+  $('pOut').innerHTML = '<p class="pnote">範囲を判定しています…</p>';
+  await indReady;
+  const sm = samplePts(planPts);
+  let didAny = false, didOutInd = false;
+  const banSet = new Map(), surfSet = new Set();
+  for (const [a, b] of sm) {
+    const inDid = await pointIn(a, b, CUR).catch(() => false);
+    if (inDid) { didAny = true; const ij = indJudge(a, b); if (!(ij && ij.inside)) didOutInd = true; }
+    const air = await airJudge(a, b).catch(() => ({ban: [], surf: []}));
+    air.ban.forEach(h => banSet.set(h.label, h.rule)); air.surf.forEach(h => surfSet.add(h.label));
+  }
+  const alt = +$('pAlt').value || 0;
+  const tok = [], notes = [];
+  if (didAny && didOutInd) tok.push('人口集中地区の上空（' + yName(CUR) + 'DID）');
+  if (didAny && !didOutInd) notes.push('範囲内のDIDはすべて工業専用地域のため、DIDとしての許可は不要（令和8年7月1日〜）');
+  const airportBan = [...banSet.keys()].filter(k => !/ゾーン|期間/.test(k));
+  const lawBan = [...banSet.keys()].filter(k => /ゾーン|期間/.test(k));
+  if (airportBan.length) tok.push('空港等の周辺の空域（' + airportBan.join('、') + '）');
+  if (surfSet.size) notes.push('空港の制限表面（' + [...surfSet].join('、') + '）の下：表面の高さを超える場合は「空港等周辺」の許可が必要');
+  if (alt >= 150) tok.push('地表又は水面から150m以上の高さの空域');
+  document.querySelectorAll('.pM:checked').forEach(c => tok.push(c.value));
+  const place = await placeName(planCenter[0], planCenter[1]);
+  const verts = planShape === 'circle' ? '中心 ' + planCenter[0].toFixed(6) + ', ' + planCenter[1].toFixed(6) + '／半径 ' + $('pRadius').value + 'm'
+    : planPts.map((p, i) => (i + 1) + '. ' + p[0].toFixed(6) + ', ' + p[1].toFixed(6)).join('\n');
+  const rows = [
+    ['飛行日時', ($('pDate').value || '未入力') + '　' + $('pStart').value + '〜' + $('pEnd').value],
+    ['飛行場所', (place || '（住所を取得できませんでした）') + ' 付近'],
+    ['飛行範囲', planShape === 'circle' ? '半径' + $('pRadius').value + 'mの円' : '多角形（' + planPts.length + '点）'],
+    ['範囲の座標', verts + '\n（緯度, 経度・世界測地系）'],
+    ['最大高度', '地表から' + alt + 'm'],
+    ['飛行目的', $('pPurpose').value],
+    ['特定飛行', tok.length ? tok.join('\n') : '該当なし（特定飛行に当たらない場合、通報は義務ではありません）', tok.length ? '' : 'ok'],
+    ['許可・承認番号', $('pPermit').value || (tok.length ? '未入力（特定飛行には許可・承認が必要）' : '－'), !$('pPermit').value && tok.length ? 'warn' : ''],
+    ['機体', $('pReg').value || '未入力'],
+    ['操縦者', $('pPilot').value || '未入力'],
+    ['補助者', $('pAssist').checked ? 'あり' : 'なし'],
+    ['緊急用務空域', $('pEmg').checked ? '指定なしを確認済み（' + new Date().toLocaleString('ja-JP') + '）' : '未確認：飛行前に必ず確認', $('pEmg').checked ? '' : 'warn']
+  ];
+  if (lawBan.length) rows.push(['小型無人機等飛行禁止法', lawBan.join('\n') + '\n※DIPSとは別に、施設管理者の同意と警察への事前通報が必要', 'warn']);
+  if (notes.length) rows.push(['補足', notes.join('\n')]);
+  rows.push(['判定元', 'DID判事くん（地理院地図：DID ' + yName(CUR) + '・空港等の周辺空域・小型無人機等飛行禁止法／国交省 都市計画決定GISデータ）']);
+  planOut = {rows, created: new Date().toISOString(), shape: planShape, pts: planPts, center: planCenter, radius: +$('pRadius').value, place};
+  renderPlanOut();
+}
+function renderPlanOut() {
+  const box = $('pOut'); box.innerHTML = '';
+  for (const [k, v, cls] of planOut.rows) {
+    const r = document.createElement('div'); r.className = 'prow' + (cls === 'warn' ? ' warn' : '');
+    const b = document.createElement('b'); b.textContent = k;
+    const d = document.createElement('div'); d.textContent = v;
+    const c = document.createElement('button'); c.type = 'button'; c.textContent = 'コピー';
+    c.addEventListener('click', () => copyTxt(v, c));
+    r.append(b, d, c); box.appendChild(r);
+  }
+  $('pCopyAll').disabled = $('pKml').disabled = $('pSave').disabled = false;
+}
+async function copyTxt(t, btn) {
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  const o = btn.textContent; btn.textContent = 'コピーしました'; setTimeout(() => { btn.textContent = o; }, 1500);
+}
+$('pMake').addEventListener('click', makePlan);
+// 判定した地点を中心に円の範囲を作り、DIPS準備欄へ移動
+function goDips() {
+  if (document.body.classList.contains('full')) setFull(false);
+  if (!(planShape === 'poly' && planPts.length >= 3)) $('pCircle').click();
+  setTimeout(() => $('planSec').scrollIntoView({behavior: 'smooth', block: 'start'}), 120);
+}
+$('bToDips').addEventListener('click', goDips);
+$('pCopyAll').addEventListener('click', e => { if (planOut) copyTxt('【飛行計画（DIPS入力用メモ）】\n' + planOut.rows.map(([k, v]) => k + '：' + v).join('\n'), e.currentTarget); });
+const xmlEsc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[c]));
+$('pKml').addEventListener('click', () => {
+  if (!planOut) return;
+  const ring = [...planOut.pts, planOut.pts[0]].map(p => p[1].toFixed(7) + ',' + p[0].toFixed(7) + ',0').join(' ');
+  const desc = planOut.rows.map(([k, v]) => k + '：' + v).join('\n');
+  const kml = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>' + xmlEsc('飛行範囲 ' + (planOut.place || '')) + '</name>' +
+    '<Style id="a"><LineStyle><color>ffad5c0b</color><width>3</width></LineStyle><PolyStyle><color>330b5cad</color></PolyStyle></Style>' +
+    '<Placemark><name>飛行範囲</name><description>' + xmlEsc(desc) + '</description><styleUrl>#a</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>' + ring + '</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>' +
+    '<Placemark><name>中心</name><Point><coordinates>' + planOut.center[1].toFixed(7) + ',' + planOut.center[0].toFixed(7) + ',0</coordinates></Point></Placemark></Document></kml>';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([kml], {type: 'application/vnd.google-earth.kml+xml'}));
+  a.download = '飛行範囲_' + ($('pDate').value || 'plan') + '.kml';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+});
+/* 計画の保存（このスマホの中だけ） */
+const loadPlans = () => { try { return JSON.parse(localStorage.getItem('didPlans') || '[]'); } catch (e) { return []; } };
+const savePlans = v => { try { localStorage.setItem('didPlans', JSON.stringify(v)); } catch (e) {} };
+const FIELDS = ['pDate', 'pStart', 'pEnd', 'pAlt', 'pPurpose', 'pPermit', 'pReg', 'pPilot', 'pRadius'];
+function renderPlans() {
+  const ps = loadPlans(), box = $('pList'); box.innerHTML = '';
+  if (!ps.length) { box.innerHTML = '<p class="pnote">保存した計画はありません。</p>'; return; }
+  ps.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'pi';
+    const s = document.createElement('span'); s.textContent = (p.f.pDate || '') + '　' + (p.place || '場所不明') + '（' + (p.shape === 'circle' ? '円' : p.pts.length + '点') + '）';
+    const o = document.createElement('button'); o.type = 'button'; o.textContent = '開く';
+    o.addEventListener('click', () => {
+      FIELDS.forEach(k => { if (p.f[k] != null) $(k).value = p.f[k]; });
+      document.querySelectorAll('.pM').forEach(c => { c.checked = (p.m || []).includes(c.value); });
+      $('pAssist').checked = !!p.assist; $('pEmg').checked = false;
+      planShape = p.shape; planPts = p.pts; planCenter = p.center; drawMode = false; setDrawUi(); drawPlan();
+      map.fitBounds(L.latLngBounds(planPts).pad(.3));
+      planOut = {rows: p.rows, pts: p.pts, center: p.center, place: p.place}; renderPlanOut();
+    });
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '削除';
+    x.addEventListener('click', () => { const v = loadPlans(); v.splice(i, 1); savePlans(v); renderPlans(); });
+    d.append(s, o, x); box.appendChild(d);
+  });
+}
+$('pSave').addEventListener('click', () => {
+  if (!planOut) return;
+  const f = {}; FIELDS.forEach(k => { f[k] = $(k).value; });
+  const v = loadPlans();
+  v.unshift({f, m: [...document.querySelectorAll('.pM:checked')].map(c => c.value), assist: $('pAssist').checked,
+    shape: planShape, pts: planPts, center: planCenter, place: planOut.place, rows: planOut.rows});
+  savePlans(v.slice(0, 50)); renderPlans();
+  $('pSave').textContent = '保存しました'; setTimeout(() => { $('pSave').textContent = 'この計画を保存'; }, 1500);
+});
+renderPlans();
+
 /* ---------- 表示範囲の集計 ---------- */
 function indTileMask(x, y, z) {
   if (!IND || indErr) return null;
@@ -826,6 +1112,7 @@ $('bFollow').addEventListener('click', e => {
   }
 });
 map.on('click', e => {
+  if (drawMode) { planPts.push([e.latlng.lat, e.latlng.lng]); drawPlan(); return; }
   if (watchId != null) $('bFollow').click();
   run(e.latlng.lat, e.latlng.lng, 0, '地図で指定');
 });

@@ -1,5 +1,5 @@
-// DID判定くん サービスワーカー（オフラインでも起動・一度見た場所は電波がなくても判定できるようにする）
-const VER = 'did-hantei-v9';
+// DID判事くん サービスワーカー（オフラインでも起動・一度見た場所は電波がなくても判定できるようにする）
+const VER = 'did-hantei-v12';
 const SHELL = VER + '-shell', TILES = VER + '-tiles', AIRC = 'did-hantei-air';   // 空域データは版をまたいで保持
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest',

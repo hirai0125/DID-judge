@@ -1,6 +1,6 @@
 {
-  "name": "DID判定くん",
-  "short_name": "DID判定くん",
+  "name": "DID判事くん",
+  "short_name": "DID判事くん",
   "description": "現在地が人口集中地区（DID）・工業専用地域に当たるかを判定するドローン飛行前チェックアプリ",
   "lang": "ja",
   "start_url": "./",
