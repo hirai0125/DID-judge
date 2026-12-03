@@ -1028,7 +1028,11 @@ const geoErr = e => {
 };
 const onPos = p => {
   const {latitude: la, longitude: lo, accuracy: ac} = p.coords;
-  if (first) { map.setView([la, lo], 16); first = false; } else if (watchId != null) map.panTo([la, lo]);
+  if (first) {
+    // 「現在地で判定」を押したとき：現在地を中心に地図を合わせ、画面を地図の位置まで移動
+    map.setView([la, lo], Math.max(map.getZoom(), 17)); first = false;
+    if (!document.body.classList.contains('full')) document.querySelector('.mapwrap').scrollIntoView({behavior: 'smooth', block: 'center'});
+  } else if (watchId != null) map.panTo([la, lo]);
   run(la, lo, ac, 'GPS');
 };
 const opt = {enableHighAccuracy: true, timeout: 20000, maximumAge: 0};
@@ -1042,7 +1046,7 @@ $('bFollow').addEventListener('click', e => {
   const b = e.currentTarget;
   if (watchId == null) {
     if (!navigator.geolocation) return geoErr({code: 0});
-    watchId = navigator.geolocation.watchPosition(onPos, geoErr, opt);
+    first = true; watchId = navigator.geolocation.watchPosition(onPos, geoErr, opt);
     b.textContent = '追跡 ON（タップで停止）'; b.classList.add('on');
   } else {
     navigator.geolocation.clearWatch(watchId); watchId = null;
@@ -1067,7 +1071,9 @@ function parseLatLon(q) {
 function goPoint(lat, lon, label) {
   if (watchId != null) $('bFollow').click();
   $('srchRes').hidden = true;
-  map.setView([lat, lon], Math.max(map.getZoom(), 16));
+  map.setView([lat, lon], Math.max(map.getZoom(), 17));
+  // 検索した場所の地図まで画面を移動
+  if (!document.body.classList.contains('full')) document.querySelector('.mapwrap').scrollIntoView({behavior: 'smooth', block: 'center'});
   run(lat, lon, 0, label);
 }
 $('fSearch').addEventListener('submit', async e => {
