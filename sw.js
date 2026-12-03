@@ -1,6 +1,6 @@
 // DID判定くん サービスワーカー（オフラインでも起動・一度見た場所は電波がなくても判定できるようにする）
-const VER = 'did-hantei-v3';
-const SHELL = VER + '-shell', TILES = VER + '-tiles';
+const VER = 'did-hantei-v9';
+const SHELL = VER + '-shell', TILES = VER + '-tiles', AIRC = 'did-hantei-air';   // 空域データは版をまたいで保持
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
@@ -14,7 +14,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => Promise.all(SHELL_FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !k.startsWith(VER)).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !k.startsWith(VER) && k !== AIRC).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -26,6 +26,24 @@ async function networkFirst(req) {
     return r;
   } catch (e) {
     return (await c.match(req, {ignoreSearch: true})) || (await c.match('index.html')) || Response.error();
+  }
+}
+// 飛行禁止空域は常に最新を取りに行き、電波がないときだけ保存分を使う（保存日時を付ける）
+async function airNetworkFirst(req) {
+  const c = await caches.open(AIRC);
+  try {
+    const r = await fetch(req, {cache: 'no-cache'});
+    if (r.ok || r.status === 404) {
+      const body = await r.clone().arrayBuffer();
+      const h = new Headers(r.headers); h.set('x-saved-at', new Date().toISOString());
+      c.put(req, new Response(body, {status: r.status, statusText: r.statusText, headers: h}));
+    }
+    return r;
+  } catch (e) {
+    const hit = await c.match(req);
+    // 保存分であることと保存日時は statusText で知らせる（別オリジンでも読める）
+    if (hit) return new Response(await hit.arrayBuffer(), {status: hit.status, statusText: 'cached ' + (hit.headers.get('x-saved-at') || ''), headers: hit.headers});
+    return new Response('', {status: 503});
   }
 }
 async function trimTiles(c) {
@@ -50,6 +68,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
   // 新しいDIDの公開確認（?probe付き）は保存しない（公開前の404を覚えてしまわないように）
+  if (u.hostname === 'cyberjapandata.gsi.go.jp' && /\/xyz\/(kokuarea|drone_)/.test(u.pathname)) return e.respondWith(airNetworkFirst(e.request));
   if (u.hostname === 'cyberjapandata.gsi.go.jp') return u.search.includes('probe') ? undefined : e.respondWith(tileCache(e.request));
   if (u.origin === location.origin) {
     // 本体と工業専用地域データは新しいものを優先（電波がなければ保存分）

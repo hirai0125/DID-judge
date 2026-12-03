@@ -29,7 +29,8 @@ header b{font-size:20px}
 .offl{background:#ffb000;color:#13242e;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
 .inst{margin-left:auto;flex:0 0 auto;min-height:36px;padding:0 12px;font-size:14px;border:2px solid #fff;color:#fff;background:transparent;border-radius:99px}header small{color:#bfe3ee;font-size:13px}
 .card{margin:12px;border-radius:14px;padding:14px 16px;color:#fff;background:var(--gry);transition:background .3s}
-.card.in{background:var(--red)}.card.out{background:var(--grn)}.card.near{background:var(--amb)}.card.ind{background:#1f5fa8}
+.card.in{background:var(--red)}.card.out{background:var(--grn)}.card.near{background:var(--amb)}.card.ind{background:#1f5fa8}.card.ban{background:#5b2955}
+.airlist{margin:6px 0 0;padding-left:1.2em;font-size:15px}.airlist li{margin:2px 0}
 .zone{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.22);font-weight:700;font-size:14px}
 .zone:empty{display:none}
 .years{display:flex;gap:6px;padding:0 12px 10px;flex-wrap:wrap;align-items:center}
@@ -63,13 +64,44 @@ button:focus-visible{outline:3px solid #d6127e;outline-offset:2px}
 .sw-pale{background:#eef0ee}
 .sw-photo{background:linear-gradient(135deg,#566b3e,#8c8a6b 60%,#3d5873)}
 .sw-did{background:rgba(250,0,0,.55)}
+.sw-air{background:repeating-linear-gradient(45deg,#5b2955 0 5px,#ffd400 5px 10px)}
 .sw-ind{background:rgba(31,95,168,.6)}
 .tg{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:15px}
 .tg label{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}
 .tg input[type=checkbox]{width:22px;height:22px;accent-color:#d6127e}
 .tg .op{flex:1 1 140px}.tg .op input{flex:1;accent-color:#d6127e}
 @media(max-width:420px){.seg button{flex-direction:column;gap:2px;font-size:14px}}
-#map{flex:1;min-height:55vh;margin:0 12px;border-radius:12px;border:1px solid var(--line)}
+#map{flex:1;height:88vh;height:88svh;min-height:480px;margin:0 4px;border-radius:12px;border:1px solid var(--line)}
+.mapwrap{position:relative}
+.fsbtn{position:absolute;right:16px;bottom:24px;z-index:1000;min-height:48px;padding:0 16px;border-radius:99px;border:0;background:#13242e;color:#fff;font:700 15px/1 inherit;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.fspill{display:none}
+body.full{overflow:hidden}
+body.full .mapwrap{position:fixed;inset:0;z-index:1500;background:var(--bg)}
+body.full #map{position:absolute;inset:0;height:auto;min-height:0;margin:0;border-radius:0;border:0}
+body.full .fspill{display:block;position:absolute;left:10px;right:10px;top:10px;z-index:1001;padding:8px 12px;border-radius:12px;color:#fff;background:var(--gry);font-weight:800;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+body.full .fspill.in{background:var(--red)}body.full .fspill.out{background:var(--grn)}body.full .fspill.near{background:var(--amb)}body.full .fspill.ind{background:#1f5fa8}body.full .fspill.ban{background:#5b2955}
+body.full .fsgps{display:block}
+.fsgps{display:none;position:absolute;left:16px;bottom:24px;z-index:1000;min-height:48px;padding:0 16px;border-radius:99px;border:0;background:#d6127e;color:#fff;font:700 15px/1 inherit;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.srch{display:flex;gap:8px;padding:0 12px 8px}
+.srch input{flex:1;min-width:0;font:16px inherit;min-height:48px;padding:0 12px;border:2px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink)}
+.srch button{flex:0 0 auto;min-height:48px;padding:0 14px}
+.srchres{margin:0 12px 8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.srchres button{display:block;width:100%;text-align:left;min-height:44px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 12px;font:15px inherit;background:transparent;color:var(--ink)}
+.srchres button:last-child{border-bottom:0}
+.cross{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;z-index:900;pointer-events:none}
+.cross::before,.cross::after{content:"";position:absolute;background:#13242e;box-shadow:0 0 0 1px #fff}
+.cross::before{left:13px;top:0;width:2px;height:28px}.cross::after{top:13px;left:0;height:2px;width:28px}
+.ctrbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:24px;z-index:1000;min-height:56px;padding:0 22px;border-radius:99px;border:3px solid #fff;background:#c8102e;color:#fff;font:800 18px/1 inherit;box-shadow:0 3px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ctrbtn::before{content:"";width:18px;height:18px;flex:none;background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 2px no-repeat;border:2px solid #fff;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.ctrbtn{animation:ctrpulse 2.4s ease-out 3}@keyframes ctrpulse{0%{box-shadow:0 0 0 0 rgba(200,16,46,.6),0 3px 12px rgba(0,0,0,.45)}70%{box-shadow:0 0 0 16px rgba(200,16,46,0),0 3px 12px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 0 rgba(200,16,46,0),0 3px 12px rgba(0,0,0,.45)}}}
+.cross{width:40px;height:40px;margin:-20px 0 0 -20px}
+.cross::before{left:19px;top:0;width:3px;height:40px;background:#c8102e}.cross::after{top:19px;left:0;height:3px;width:40px;background:#c8102e}
+body.full .ctrbtn{bottom:88px}
+.fsbtn{bottom:100px}
+body.full .fsbtn{bottom:24px}
+.pin{width:34px;height:44px}
+.leaflet-popup-content{font:14px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;margin:10px 12px}
+.pp b{font-size:16px}.pp .pt{display:inline-block;padding:1px 8px;border-radius:99px;color:#fff;font-weight:700}
 .hint{font-size:13px;color:var(--gry);margin:6px 14px 0}
 .stats{margin:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
 .stats h2{font-size:18px;margin:0 0 8px}
@@ -97,6 +129,7 @@ footer a{color:inherit}
   <dl>
     <dt>DID境界</dt><dd id="dDist">－</dd>
     <dt>年度別</dt><dd id="dYears">－</dd>
+    <dt>飛行禁止空域</dt><dd id="dAir">－</dd>
     <dt>工業専用地域</dt><dd id="dInd">－</dd>
     <dt>位置精度</dt><dd id="dAcc">－</dd>
     <dt>緯度経度</dt><dd id="dPos">－</dd>
@@ -114,6 +147,11 @@ footer a{color:inherit}
   <button id="bGps" class="main">現在地で判定</button>
   <button id="bFollow">追跡 OFF</button>
 </div>
+<form id="fSearch" class="srch" autocomplete="off">
+  <input id="qSearch" type="search" placeholder="住所・地名・緯度経度（例：34.4579, 135.5642）" aria-label="判定したい地点を検索" enterkeyhint="search">
+  <button type="submit">検索して判定</button>
+</form>
+<div id="srchRes" class="srchres" hidden></div>
 <div class="mapbar">
   <div class="seg" role="group" aria-label="背景地図">
     <button data-b="標準地図" aria-pressed="false"><span class="sw sw-std"></span>標準地図</button>
@@ -123,11 +161,19 @@ footer a{color:inherit}
   <div class="tg" role="group" aria-label="重ねる情報">
     <label><input type="checkbox" id="tDid" checked><span class="sw sw-did"></span>DID</label>
     <label><input type="checkbox" id="tInd" checked><span class="sw sw-ind"></span>工業専用地域</label>
+    <label><input type="checkbox" id="tAir" checked><span class="sw sw-air"></span>飛行禁止空域</label>
     <label class="op">濃さ<input type="range" id="tOp" min="10" max="90" value="45" aria-label="重ねる情報の濃さ"></label>
   </div>
 </div>
-<div id="map"></div>
-<p class="hint">地図をタップすると、その地点を判定します（飛行計画の下調べ用）</p>
+<div class="mapwrap">
+  <div id="map"></div>
+  <div id="fsPill" class="fspill">未判定</div>
+  <button id="bFsGps" class="fsgps">現在地で判定</button>
+  <button id="bFull" class="fsbtn">⛶ 地図を全画面</button>
+  <div class="cross" aria-hidden="true"></div>
+  <button id="bCenter" class="ctrbtn">中心で判定</button>
+</div>
+<p class="hint">地図をタップ・「中心で判定」・住所や緯度経度の検索で、好きな地点を判定できます。赤いピンは指で動かすと、その場所で判定し直します。</p>
 
 <section class="stats">
   <h2>表示範囲の集計</h2>
@@ -144,6 +190,11 @@ footer a{color:inherit}
     <div class="setrow"><input id="addId" placeholder="例：did2025" autocomplete="off"><input id="addName" placeholder="例：令和7年" autocomplete="off"><button id="bAdd">追加</button></div>
     <p id="addMsg" style="font-size:13px;color:var(--gry);margin:0"></p>
   </details>
+  <h2 style="margin-top:14px">飛行禁止空域データ</h2>
+  <p style="font-size:14px;margin:0">使用中：<b id="airInfo">－</b></p>
+  <p style="font-size:13px;color:var(--gry);margin:4px 0 0">空港等の周辺空域（国土交通省航空局）と小型無人機等飛行禁止法の対象施設周辺（警察庁）は、判定のたびに地理院地図から最新を取り直します。期間を定めた一時指定（行事・要人来訪など）もそのつど反映されます。電波がないときは、最後に取得したデータを使います。</p>
+  <div class="setrow"><button id="bAirRef">飛行禁止空域を最新に更新</button><span id="airMsg" style="font-size:13px;color:var(--gry)"></span></div>
+  <p style="font-size:13px;margin:4px 0 0">緊急用務空域はこのアプリでは自動取得できません：<a href="https://www.mlit.go.jp/koku/koku_tk10_000003.html" target="_blank" rel="noopener">国交省のページで飛行前に確認</a></p>
   <h2 style="margin-top:14px">工業専用地域データ</h2>
   <p style="font-size:14px;margin:0">使用中：<b id="indInfo">読み込み中…</b></p>
   <p style="font-size:13px;color:var(--gry);margin:4px 0 0">国交省「都市計画決定GISデータ」が更新されると、GitHubの自動更新（毎月4日）が新しい kousen.json を作り、アプリは次に開いたときからそれを使います。</p>
@@ -157,7 +208,8 @@ footer a{color:inherit}
   <a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener">地理院地図</a>・
   <a href="https://www.e-stat.go.jp/gis" target="_blank" rel="noopener">jSTAT MAP</a> でも確認してください。</p>
   <p>令和8年7月1日から、DID内でも<b>工業専用地域</b>はDIDとしての飛行許可が不要になりました。工業専用地域の範囲は国土交通省「都市計画決定GISデータ」（<span id="indVer">令和8年10月16日修正版</span>）から作成しています。このデータは<b>概ねの位置</b>を示す参考情報で、掲載されていない自治体もあります。境界付近や最新の決定内容は自治体の都市計画図で確認してください。</p>
-  <p>空港周辺・150m以上・催し場所・夜間・目視外など、DID以外の規制は別途確認が必要です。</p>
+  <p>飛行禁止空域の判定データ：国土地理院「地理院地図」で配信されている、国土交通省航空局「空港等の周辺空域」と、警察庁「小型無人機等飛行禁止法に基づく対象施設周辺地域」（レッドゾーン・イエローゾーン、期間を定めた指定を含む）。境界付近は誤差があるため、空港等の管理者・対象施設の管理者に確認してください。</p>
+  <p><b>このアプリで判定できないもの：</b>緊急用務空域（災害時などに随時指定。<a href="https://www.mlit.go.jp/koku/koku_tk10_000003.html" target="_blank" rel="noopener">国交省のページで飛行前に必ず確認</a>）、地表・水面から150m以上の空域、自治体の条例で禁止の公園など、催し場所・夜間・目視外などの飛行方法。<a href="https://www.npa.go.jp/bureau/security/kogatamujinki/index.html" target="_blank" rel="noopener">小型無人機等飛行禁止法（警察庁）</a></p>
   <p>背景地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>／工業専用地域：<a href="https://www.mlit.go.jp/toshi/tosiko/toshi_tosiko_tk_000087.html" target="_blank" rel="noopener">国土交通省 都市計画決定GISデータ</a>を加工して作成</p>
 </footer>
 
@@ -264,11 +316,37 @@ function indJudge(lat, lon) {
   return {inside, dist: best === Infinity ? null : Math.sqrt(best)};
 }
 L.control.scale({imperial: false}).addTo(map);
+/* ---------- 地図の全画面表示 ---------- */
+function setFull(on) {
+  document.body.classList.toggle('full', on);
+  $('bFull').textContent = on ? '✕ 全画面を閉じる' : '⛶ 地図を全画面';
+  setTimeout(() => map.invalidateSize(), 50);
+}
+$('bFull').addEventListener('click', () => setFull(!document.body.classList.contains('full')));
+$('bFsGps').addEventListener('click', () => $('bGps').click());
+// 判定結果の札（色と文字）を全画面時の上部にも映す
+new MutationObserver(() => {
+  const c = $('card'), p = $('fsPill');
+  p.className = 'fspill ' + c.className.replace('card', '').trim();
+  p.textContent = $('st').textContent + ($('dDist').textContent !== '－' ? '　' + $('dDist').textContent : '');
+}).observe($('card'), {subtree: true, childList: true, characterData: true, attributes: true});
 
-let mk = null, accC = null, edge = null;
+let gpsMk = null, pinMk = null, accC = null, edge = null, lastSrc = '';
+const pinIcon = L.divIcon({className: '', iconSize: [34, 44], iconAnchor: [17, 42], popupAnchor: [0, -38],
+  html: '<svg class="pin" viewBox="0 0 34 44"><path d="M17 43C17 43 3 25 3 16a14 14 0 0 1 28 0c0 9-14 27-14 27z" fill="#c8102e" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="16" r="5.5" fill="#fff"/></svg>'});
 function drawPoint(lat, lon, acc, res) {
-  if (!mk) mk = L.circleMarker([lat, lon], {radius: 8, color: '#fff', weight: 3, fillColor: '#d6127e', fillOpacity: 1}).addTo(map);
-  mk.setLatLng([lat, lon]);
+  if (lastSrc === 'GPS') {
+    if (!gpsMk) gpsMk = L.circleMarker([lat, lon], {radius: 8, color: '#fff', weight: 3, fillColor: '#d6127e', fillOpacity: 1}).addTo(map);
+    gpsMk.setLatLng([lat, lon]);
+    if (pinMk) pinMk.closePopup();
+  } else {
+    if (!pinMk) {
+      pinMk = L.marker([lat, lon], {icon: pinIcon, draggable: true, autoPan: true}).addTo(map);
+      pinMk.on('dragend', () => { const p = pinMk.getLatLng(); run(p.lat, p.lng, 0, lastSrc === 'GPS' ? '地図で指定' : lastSrc); });
+      pinMk.bindPopup('', {autoPan: false, closeButton: true});
+    }
+    pinMk.setLatLng([lat, lon]);
+  }
   if (accC) { map.removeLayer(accC); accC = null; }
   if (acc) accC = L.circle([lat, lon], {radius: acc, color: '#d6127e', weight: 1, fillOpacity: .08}).addTo(map);
   if (edge) { map.removeLayer(edge); edge = null; }
@@ -337,6 +415,7 @@ async function pointIn(lat, lon, id) {
 }
 let last = null;
 async function run(lat, lon, acc, src) {
+  lastSrc = src;
   last = [lat, lon, acc, src];
   $('dPos').textContent = lat.toFixed(6) + ', ' + lon.toFixed(6);
   $('dAcc').textContent = acc ? '±' + Math.round(acc) + ' m（' + src + '）' : src;
@@ -385,7 +464,41 @@ async function run(lat, lon, acc, src) {
     $('dDist').textContent = res.dist != null ? 'DIDまで 約' + fmt(res.dist) : 'DIDまで ' + fmt(res.reach) + '以上';
     $('note').textContent = near ? 'GPSの誤差円（地図の円）がDIDにかかっています。' : '';
   }
+  /* 飛行禁止空域 */
+  try {
+    const air = await airJudge(lat, lon);
+    const banR = air.ban.map(h => h.label), surf = air.surf.map(h => h.label);
+    const nearBan = air.nearDist != null && air.nearDist <= Math.max(acc || 0, 100);
+    $('dAir').textContent = banR.length ? '該当（' + banR.join('／') + '）'
+      : (surf.length ? '制限表面の下（' + surf.join('／') + '）' : '該当なし') + (air.nearDist != null && air.nearDist < 1000 ? '・禁止空域まで 約' + fmt(air.nearDist) : '');
+    if (banR.length) {
+      card.className = 'card ban';
+      $('st').textContent = '飛行禁止空域です';
+      const didTxt = res.inside ? (ind && ind.inside ? 'DID内・工業専用地域' : 'DID内') : 'DID外';
+      $('sub').innerHTML = '';
+      const ul = document.createElement('ul'); ul.className = 'airlist';
+      air.ban.forEach(h => { const li = document.createElement('li'); li.textContent = h.label + '：' + h.rule; ul.appendChild(li); });
+      $('sub').append(document.createTextNode('（' + didTxt + '）'), ul);
+    } else {
+      const extra = [];
+      if (surf.length) extra.push('空港の制限表面（' + surf.join('、') + '）の下です。表面の高さを超えて飛ばすことは禁止です（高さは空港管理者に確認）。');
+      if (nearBan) extra.push('飛行禁止空域まで約' + fmt(air.nearDist) + 'です。境界付近に注意してください。');
+      if (extra.length) $('note').textContent = extra.join(' ') + ($('note').textContent ? ' ' + $('note').textContent : '');
+      if (nearBan && card.className !== 'card in') card.className = 'card near';
+    }
+  } catch (e) { $('dAir').textContent = '空域データを読み込めませんでした'; }
   $('oldyr').textContent = didId === CUR ? '' : yName(didId) + 'の区分で表示中';
+  if (src !== 'GPS' && pinMk) {
+    const colors = {in: '#c8102e', out: '#1d7a46', near: '#b26a00', ind: '#1f5fa8', ban: '#5b2955'};
+    const k = (card.className.split(' ')[1] || '');
+    const box = document.createElement('div'); box.className = 'pp';
+    const t = document.createElement('span'); t.className = 'pt'; t.style.background = colors[k] || '#5b6b74'; t.textContent = $('st').textContent;
+    const d = document.createElement('div'); d.textContent = 'DID：' + $('dDist').textContent;
+    const a = document.createElement('div'); a.textContent = '空域：' + $('dAir').textContent;
+    const w = document.createElement('div'); w.style.color = '#5b6b74'; w.style.fontSize = '12px'; w.textContent = src + '　' + lat.toFixed(5) + ', ' + lon.toFixed(5);
+    box.append(t, d, a, w);
+    pinMk.setPopupContent(box); pinMk.openPopup();
+  }
   if (didId !== CUR) $('note').textContent = '※' + yName(didId) + 'の区分で判定しています。現在の飛行許可の要否は' + yName(CUR) + '（現行）の区分で判断します。' + ($('note').textContent ? ' ' + $('note').textContent : '');
   drawPoint(lat, lon, acc, res);
 }
@@ -471,6 +584,121 @@ $('bAdd').addEventListener('click', async () => {
   if (!(await tileExists(id))) { $('addMsg').textContent = id + ' のタイルが見つかりませんでした'; return; }
   $('addMsg').textContent = addYear(id, name, m ? +m[1] : 0) ? name + '（' + id + '）を追加しました' : 'すでに登録されています';
 });
+
+/* ---------- 飛行禁止空域（地理院地図の配信データ） ---------- */
+const AIR = [
+  {id: 'drone_rz', z: 8, kind: 'ban', name: '小型無人機等飛行禁止法 レッドゾーン', rule: '対象施設の敷地。施設管理者の同意と警察への通報が必要'},
+  {id: 'drone_yz', z: 8, kind: 'ban', name: '小型無人機等飛行禁止法 イエローゾーン', rule: '対象施設の周辺地域。施設管理者の同意と警察への通報が必要'},
+  {id: 'drone_yz_rz_event', z: 2, kind: 'ban', name: '期間を定めて指定された施設周辺', rule: '小型無人機等飛行禁止法による一時的な禁止。施設管理者の同意と通報が必要'},
+  {id: 'kokuarea', z: 8, kind: 'airport', name: '空港等の周辺空域', rule: '航空法の飛行禁止空域。国土交通大臣の許可が必要'}];
+const airCache = new Map();
+let airStat = {at: null, cached: false};
+try { airStat.at = localStorage.getItem('airFetched'); } catch (e) {}
+function noteAir(r) {
+  if (r.status === 503) return;
+  if (/^cached/.test(r.statusText || '')) { airStat.cached = true; airStat.at = r.statusText.slice(7) || airStat.at; }
+  else { airStat.cached = false; airStat.at = new Date().toISOString(); try { localStorage.setItem('airFetched', airStat.at); } catch (e) {} }
+  showAirStat();
+}
+function showAirStat() {
+  const el = $('airInfo'); if (!el) return;
+  const t = airStat.at ? new Date(airStat.at).toLocaleString('ja-JP', {month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'}) : '未取得';
+  el.textContent = airStat.cached ? '電波がないため保存データを使用中（' + t + '取得）' : '地理院地図から最新を取得（' + t + '）';
+  el.style.color = airStat.cached ? '#b26a00' : '';
+}
+async function refreshAir() {
+  airCache.clear(); airShown.clear(); airLayer.clearLayers();
+  $('airMsg').textContent = '更新中…';
+  try {
+    const c = map.getCenter(); const [x, y] = tileOf(c.lat, c.lng, 8);
+    await Promise.all(AIR.map(A => { const [tx, ty] = A.z === 8 ? [x, y] : tileOf(c.lat, c.lng, A.z); return airTile(A.id, A.z, tx, ty); }));
+    $('airMsg').textContent = airStat.cached ? '電波がないため更新できませんでした' : '最新のデータに更新しました';
+  } catch (e) { $('airMsg').textContent = '更新できませんでした'; }
+  airDraw();
+  if (last) run(...last);
+}
+function airTile(id, z, x, y) {
+  const k = id + '/' + z + '/' + x + '/' + y;
+  if (airCache.has(k)) return airCache.get(k);
+  const p = fetch('https://cyberjapandata.gsi.go.jp/xyz/' + id + '/' + z + '/' + x + '/' + y + '.geojson', {cache: 'no-cache'}).then(r => {
+    noteAir(r);
+    if (r.status === 404) return [];
+    if (!r.ok) throw new Error(r.status);
+    return r.json().then(j => (j.features || []).filter(f => f.geometry && /Polygon/.test(f.geometry.type)).map(f => {
+      const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+      const b = [180, 90, -180, -90];
+      for (const P of polys) for (const [x, y] of P[0]) { if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; }
+      return {props: f.properties || {}, polys, b, raw: f};
+    }));
+  });
+  airCache.set(k, p); p.catch(() => airCache.delete(k));
+  return p;
+}
+const tileOf = (lat, lon, z) => { const n = 2 ** z, s = Math.sin(lat * Math.PI / 180); return [Math.floor((lon + 180) / 360 * n), Math.floor((0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n)]; };
+function airClass(L, props) {
+  if (L.kind !== 'airport') return 'ban';
+  const c = String(props._fillColor || '').toLowerCase();
+  return c === '#5b2955' ? 'ban' : 'surf';           // 紫＝進入表面・転移表面・敷地（禁止）、緑など＝制限表面（高さを超えると禁止）
+}
+async function airJudge(lat, lon) {
+  const kx = 111320 * Math.cos(lat * Math.PI / 180), ky = 110574;
+  const ban = [], surf = []; let nearDist = null;
+  const seen = new Set();
+  for (const L of AIR) {
+    const [x, y] = tileOf(lat, lon, L.z);
+    const fs = await airTile(L.id, L.z, x, y);
+    for (const f of fs) {
+      const cls = airClass(L, f.props);
+      let inside = false, best = Infinity;
+      for (const P of f.polys) {
+        let inn = false;
+        for (const r of P) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+          const [xi, yi] = r[i], [xj, yj] = r[j];
+          if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inn = !inn;
+          if (cls === 'ban') {
+            const ax = (xj - lon) * kx, ay = (yj - lat) * ky, dx = (xi - xj) * kx, dy = (yi - yj) * ky, L2 = dx * dx + dy * dy;
+            let t = L2 ? -(ax * dx + ay * dy) / L2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t;
+            const ex = ax + t * dx, ey = ay + t * dy; best = Math.min(best, ex * ex + ey * ey);
+          }
+        }
+        if (inn) inside = true;
+      }
+      const nm = String(f.props.name || '').replace(/YZ$|RZ$/, '');
+      if (inside) {
+        const label = L.kind === 'airport' ? nm : nm + '（' + L.name.replace('小型無人機等飛行禁止法 ', '') + '）';
+        const key = cls + label;
+        if (!seen.has(key)) { seen.add(key); (cls === 'ban' ? ban : surf).push({label, rule: L.kind === 'airport' ? (cls === 'ban' ? '進入表面・転移表面・空港敷地の上空など（航空法）。国土交通大臣の許可が必要' : '') : L.rule}); }
+      } else if (cls === 'ban' && best < Infinity) {
+        const d = Math.sqrt(best); if (nearDist == null || d < nearDist) nearDist = d;
+      }
+    }
+  }
+  return {ban, surf, nearDist};
+}
+// 地図への表示
+const airLayer = L.layerGroup().addTo(map), airShown = new Set();
+async function airDraw() {
+  if (!map.hasLayer(airLayer) || map.getZoom() < 8) return;
+  const b = map.getBounds();
+  for (const A of AIR) {
+    const [x0, y0] = tileOf(b.getNorth(), b.getWest(), A.z), [x1, y1] = tileOf(b.getSouth(), b.getEast(), A.z);
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+      const k = A.id + '/' + x + '/' + y; if (airShown.has(k)) continue; airShown.add(k);
+      airTile(A.id, A.z, x, y).then(fs => {
+        for (const f of fs) {
+          const cls = airClass(A, f.props), pr = f.props;
+          const col = A.kind === 'airport' ? (pr._fillColor || '#00ff00') : (pr._fillColor || '#ff0000');
+          L.geoJSON(f.raw, {renderer: indRenderer, interactive: false,
+            style: {color: A.kind === 'airport' ? (cls === 'ban' ? '#5b2955' : '#2e8b2e') : col, weight: 1, fillColor: col,
+                    fillOpacity: A.kind === 'airport' ? (cls === 'ban' ? .35 : .12) : .3}}).addTo(airLayer);
+        }
+      }).catch(() => airShown.delete(k));
+    }
+  }
+}
+map.on('moveend', airDraw); airDraw(); showAirStat();
+$('bAirRef').addEventListener('click', refreshAir);
+tog($('tAir'), airLayer); $('tAir').addEventListener('change', airDraw);
 
 /* ---------- 表示範囲の集計 ---------- */
 function indTileMask(x, y, z) {
@@ -600,6 +828,46 @@ $('bFollow').addEventListener('click', e => {
 map.on('click', e => {
   if (watchId != null) $('bFollow').click();
   run(e.latlng.lat, e.latlng.lng, 0, '地図で指定');
+});
+$('bCenter').addEventListener('click', () => {
+  if (watchId != null) $('bFollow').click();
+  const c = map.getCenter(); run(c.lat, c.lng, 0, '地図の中心');
+});
+/* ---------- 地点の検索（住所・地名は国土地理院の住所検索、緯度経度も可） ---------- */
+function parseLatLon(q) {
+  const t = q.replace(/[０-９．，－]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[、,\s]+/g, ' ').trim();
+  const m = t.match(/^(-?\d{1,3}(?:\.\d+)?)\s+(-?\d{1,3}(?:\.\d+)?)$/);
+  if (!m) return null;
+  let a = +m[1], b = +m[2];
+  if (a > 90 && b <= 90) [a, b] = [b, a];          // 経度・緯度の順でもOK
+  return (a >= 20 && a <= 46 && b >= 122 && b <= 154) ? [a, b] : null;
+}
+function goPoint(lat, lon, label) {
+  if (watchId != null) $('bFollow').click();
+  $('srchRes').hidden = true;
+  map.setView([lat, lon], Math.max(map.getZoom(), 16));
+  run(lat, lon, 0, label);
+}
+$('fSearch').addEventListener('submit', async e => {
+  e.preventDefault();
+  const q = $('qSearch').value.trim(); if (!q) return;
+  $('qSearch').blur();
+  const ll = parseLatLon(q);
+  if (ll) return goPoint(ll[0], ll[1], '緯度経度で指定');
+  const box = $('srchRes'); box.hidden = false; box.textContent = '検索中…';
+  try {
+    const r = await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(q));
+    const js = (await r.json()).slice(0, 8);
+    box.textContent = '';
+    if (!js.length) { box.textContent = '見つかりませんでした。別の書き方でお試しください。'; return; }
+    if (js.length === 1) { const [lo, la] = js[0].geometry.coordinates; return goPoint(la, lo, js[0].properties.title); }
+    for (const f of js) {
+      const b = document.createElement('button'); b.type = 'button';
+      b.textContent = f.properties.title;
+      b.addEventListener('click', () => { const [lo, la] = f.geometry.coordinates; goPoint(la, lo, f.properties.title); });
+      box.appendChild(b);
+    }
+  } catch (err) { box.textContent = '検索できませんでした。電波状況を確認してください。'; }
 });
 }
 </script>
