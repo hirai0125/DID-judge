@@ -33,9 +33,9 @@ header b{font-size:20px}
 .airlist{margin:6px 0 0;padding-left:1.2em;font-size:15px}.airlist li{margin:2px 0}
 .zone{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.22);font-weight:700;font-size:14px}
 .zone:empty{display:none}
-.years{display:flex;gap:6px;padding:0 12px 10px;flex-wrap:wrap;align-items:center}
-.years span{font-size:14px;color:var(--gry);margin-right:2px}
-.years button{flex:1 1 90px;min-height:44px;font-size:15px;border-width:1.5px}
+.years{display:flex;gap:4px;padding:0 12px 6px;flex-wrap:wrap;align-items:center}
+.years span{font-size:12px;color:var(--gry);margin-right:2px}
+.years button{flex:0 1 auto;min-height:34px;padding:0 10px;font-size:13px;font-weight:600;border-width:1px;border-radius:99px}
 .years button[aria-pressed=true]{background:#d6127e;border-color:#d6127e;color:#fff}
 .newban{margin:0 12px 10px;padding:10px 12px;border-radius:10px;background:#fff4d6;color:#4a3500;font-size:14px}
 .newban button{margin-top:8px;min-height:44px;width:100%}
@@ -53,6 +53,12 @@ dt{opacity:.85}dd{margin:0;font-variant-numeric:tabular-nums}
 .btns{display:flex;gap:8px;padding:0 12px 10px;flex-wrap:wrap}
 button{flex:1 1 140px;min-height:48px;font:700 16px/1 inherit;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer}
 button.main{background:var(--ink);color:var(--bg)}
+.gpsbig{flex:1 1 100%;min-height:64px;font-size:21px;font-weight:800;border:0;background:#d6127e;color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 4px 14px rgba(214,18,126,.4)}
+.gpsbig:active{transform:translateY(1px);box-shadow:0 2px 6px rgba(214,18,126,.4)}
+.gpsico{position:relative;width:26px;height:26px;flex:none;border:3px solid #fff;border-radius:50%}
+.gpsico::before{content:"";position:absolute;inset:5px;background:#fff;border-radius:50%}
+.gpsico::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;background:linear-gradient(#fff,#fff) center top/3px 7px no-repeat,linear-gradient(#fff,#fff) center bottom/3px 7px no-repeat,linear-gradient(#fff,#fff) left center/7px 3px no-repeat,linear-gradient(#fff,#fff) right center/7px 3px no-repeat}
+.follow{flex:1 1 100%;min-height:40px;font-size:14px}
 button.on{background:#d6127e;border-color:#d6127e;color:#fff}
 button:focus-visible{outline:3px solid #d6127e;outline-offset:2px}
 .mapbar{margin:0 12px 8px;padding:8px;border-radius:12px;background:#13242e;color:#fff;display:flex;flex-direction:column;gap:8px}
@@ -134,13 +140,6 @@ body.full .fsbtn{bottom:24px}
 .stats{margin:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
 .stats h2{font-size:18px;margin:0 0 8px}
 .stats .btns{padding:0;margin-bottom:8px}
-#stOut table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-#stOut th,#stOut td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-#stOut th:first-child,#stOut td:first-child{text-align:left}
-#stOut th{font-weight:700;font-size:13px}
-#stOut .sum{font-size:14px;margin:4px 0 8px}
-#stOut .sml{font-size:12px;color:var(--gry);margin-top:6px}
-#stOut .wrap{overflow-x:auto}
 progress{width:100%;height:8px}
 footer{font-size:13px;color:var(--gry);padding:10px 14px 24px}
 footer a{color:inherit}
@@ -173,19 +172,21 @@ footer a{color:inherit}
 </div>
 <div id="newBan" class="newban" hidden></div>
 <div class="btns">
-  <button id="bGps" class="main">現在地で判定</button>
-  <button id="bFollow">追跡 OFF</button>
+  <button id="bGps" class="gpsbig"><span class="gpsico" aria-hidden="true"></span>現在地で判定</button>
+</div>
+<form id="fSearch" class="srch" autocomplete="off">
+  <input id="qSearch" type="search" placeholder="住所・地名・緯度経度（例：34.4579, 135.5642）" aria-label="判定したい地点を検索" enterkeyhint="search">
+  <button type="submit">検索して判定</button>
+</form>
+<div id="srchRes" class="srchres" hidden></div>
+<div class="btns">
+  <button id="bFollow" class="follow">追跡 OFF</button>
 </div>
 <a href="#planSec" id="dipsBanner" class="dipsban">
   <span class="dipsico" aria-hidden="true">DIPS</span>
   <span><b>DIPS通報もここで準備</b><small>飛行範囲を描くと、特定飛行の該当・住所・座標を自動で作成。コピーしてDIPS2.0に貼り付け</small></span>
   <span class="arr" aria-hidden="true">›</span>
 </a>
-<form id="fSearch" class="srch" autocomplete="off">
-  <input id="qSearch" type="search" placeholder="住所・地名・緯度経度（例：34.4579, 135.5642）" aria-label="判定したい地点を検索" enterkeyhint="search">
-  <button type="submit">検索して判定</button>
-</form>
-<div id="srchRes" class="srchres" hidden></div>
 <div class="mapbar">
   <div class="seg" role="group" aria-label="背景地図">
     <button data-b="標準地図" aria-pressed="false"><span class="sw sw-std"></span>標準地図</button>
@@ -208,12 +209,6 @@ footer a{color:inherit}
   <button id="bCenter" class="ctrbtn">中心で判定</button>
 </div>
 <p class="hint">地図をタップ・「中心で判定」・住所や緯度経度の検索で、好きな地点を判定できます。赤いピンは指で動かすと、その場所で判定し直します。</p>
-
-<section class="stats">
-  <h2>表示範囲の集計</h2>
-  <div class="btns"><button id="bStat">いま地図に見えている範囲を集計</button></div>
-  <div id="stOut"><p class="sml">地図を動かして範囲を決め、ボタンを押してください。年ごとのDID面積、うち工業専用地域、許可が必要なDID、年の間の増減を計算します（概算）。</p></div>
-</section>
 
 <section class="stats dipssec" id="planSec">
   <h2><span class="dipsico" aria-hidden="true">DIPS</span>DIPS通報の準備（飛行計画メモ）</h2>
@@ -986,72 +981,6 @@ $('pSave').addEventListener('click', () => {
 });
 renderPlans();
 
-/* ---------- 表示範囲の集計 ---------- */
-function indTileMask(x, y, z) {
-  if (!IND || indErr) return null;
-  const n = 256 * 2 ** z, ox = x * 256, oy = y * 256;
-  const P = (lo, la) => { const s = Math.sin(la * Math.PI / 180); return [(lo + 180) / 360 * n - ox, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n - oy]; };
-  const [w, nN] = [ (ox) / n * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * oy / n))) * 180 / Math.PI ];
-  const [e, sS] = [ (ox + 256) / n * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * (oy + 256) / n))) * 180 / Math.PI ];
-  const hits = IND.filter(f => !(f.b[2] < w || f.b[0] > e || f.b[3] < sS || f.b[1] > nN));
-  if (!hits.length) return null;
-  cx.clearRect(0, 0, 256, 256); cx.fillStyle = '#000'; cx.beginPath();
-  for (const f of hits) for (const r of f.r) { r.forEach(([lo, la], i) => { const [X, Y] = P(lo, la); i ? cx.lineTo(X, Y) : cx.moveTo(X, Y); }); cx.closePath(); }
-  cx.fill('evenodd');
-  const d = cx.getImageData(0, 0, 256, 256).data, m = new Uint8Array(65536);
-  for (let i = 0; i < 65536; i++) m[i] = d[i * 4 + 3] > 127 ? 1 : 0;
-  return m;
-}
-let statBusy = false;
-async function areaStats() {
-  if (statBusy) return; statBusy = true;
-  const out = $('stOut'), b = map.getBounds();
-  const S = Math.max(-85, b.getSouth()), Nn = Math.min(85, b.getNorth()), W = b.getWest(), E = b.getEast();
-  let z = 16, t;
-  const rng = z => { const n = 256 * 2 ** z, f = (la, lo) => { const s = Math.sin(la * Math.PI / 180); return [(lo + 180) / 360 * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n]; };
-    const [x0, y0] = f(Nn, W), [x1, y1] = f(S, E); return {x0, y0, x1, y1, tx0: Math.floor(x0 / 256), tx1: Math.floor(x1 / 256), ty0: Math.floor(y0 / 256), ty1: Math.floor(y1 / 256)}; };
-  do { t = rng(z); if ((t.tx1 - t.tx0 + 1) * (t.ty1 - t.ty0 + 1) <= 48) break; z--; } while (z > 8);
-  const tiles = (t.tx1 - t.tx0 + 1) * (t.ty1 - t.ty0 + 1);
-  if (tiles > 48) { out.innerHTML = '<p class="sml">範囲が広すぎます。地図を拡大してからもう一度押してください。</p>'; statBusy = false; return; }
-  out.innerHTML = '<p class="sml">集計中… <span id="stPg">0</span>/' + tiles + '</p><progress id="stBar" max="' + tiles + '" value="0"></progress>';
-  await indReady;
-  const nY = YEARS.length, did = Array(nY).fill(0), ov = Array(nY).fill(0), newA = Array(nY).fill(0), lostA = Array(nY).fill(0);
-  let all = 0, indA = 0, done = 0, err = false;
-  try {
-    for (let ty = t.ty0; ty <= t.ty1; ty++) for (let tx = t.tx0; tx <= t.tx1; tx++) {
-      const ms = await Promise.all(YEARS.map(y => tileMask(y.id, tx, ty, z)));
-      const im = indTileMask(tx, ty, z);
-      const ox = tx * 256, oy = ty * 256;
-      for (let i = 0; i < 65536; i++) {
-        const X = ox + (i & 255) + .5, Y = oy + (i >> 8) + .5;
-        if (X < t.x0 || X > t.x1 || Y < t.y0 || Y > t.y1) continue;
-        all++;
-        const inInd = im ? im[i] : 0; indA += inInd;
-        for (let k = 0; k < nY; k++) {
-          const v = ms[k] ? ms[k][i] : 0;
-          did[k] += v; if (v && inInd) ov[k]++;
-          if (k + 1 < nY) { const o = ms[k + 1] ? ms[k + 1][i] : 0; if (v && !o) newA[k]++; if (!v && o) lostA[k]++; }
-        }
-      }
-      done++; $('stPg').textContent = done; $('stBar').value = done;
-    }
-  } catch (e) { err = true; }
-  statBusy = false;
-  if (err) { out.innerHTML = '<p class="sml">DIDデータを読み込めませんでした。電波状況を確認してもう一度押してください。</p>'; return; }
-  const lat = (S + Nn) / 2, mpp = 156543.03392 * Math.cos(lat * Math.PI / 180) / 2 ** z, a = n => n * mpp * mpp / 1e6;
-  const f = n => { const v = a(n); return v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toFixed(3); };
-  const pct = (n, d) => d ? (n / d * 100).toFixed(1) + '%' : '－';
-  let h = '<p class="sum">集計した範囲：約' + f(all) + ' km²／工業専用地域：約' + f(indA) + ' km²' + (indErr ? '（データなし）' : '') + '</p>';
-  h += '<div class="wrap"><table><thead><tr><th>年</th><th>DID</th><th>うち工専</th><th>許可が必要なDID</th><th>範囲に占める割合</th></tr></thead><tbody>';
-  YEARS.forEach((y, k) => { h += '<tr><td>' + y.name + (y.id === CUR ? '（現行）' : '') + '</td><td>' + f(did[k]) + '</td><td>' + f(ov[k]) + '</td><td>' + f(did[k] - ov[k]) + '</td><td>' + pct(did[k], all) + '</td></tr>'; });
-  h += '</tbody></table></div>';
-  h += '<div class="wrap"><table><thead><tr><th>期間</th><th>新たにDID</th><th>DIDから外れた</th><th>純増</th></tr></thead><tbody>';
-  for (let k = 0; k + 1 < nY; k++) h += '<tr><td>' + YEARS[k + 1].name + '→' + YEARS[k].name + '</td><td>' + f(newA[k]) + '</td><td>' + f(lostA[k]) + '</td><td>' + (newA[k] >= lostA[k] ? '+' : '−') + f(Math.abs(newA[k] - lostA[k])) + '</td></tr>';
-  h += '</tbody></table></div>';
-  h += '<p class="sml">単位：km²。地図タイル（ズーム' + z + '、1画素 約' + mpp.toFixed(1) + 'm）の画素数から数えた概算です。工専＝工業専用地域（令和8年7月1日から、DID内でも許可不要）。</p>';
-  out.innerHTML = h;
-}
-$('bStat').addEventListener('click', areaStats);
 $('bIndReload').addEventListener('click', () => location.reload());
 
 /* ---------- スマホアプリ化（PWA） ---------- */
