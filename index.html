@@ -90,6 +90,9 @@ body.full{overflow:hidden}
 body.full .mapwrap{position:fixed;inset:0;z-index:1500;background:var(--bg)}
 body.full #map{position:absolute;inset:0;height:auto;min-height:0;margin:0;border-radius:0;border:0}
 body.full .fsgps{display:block}
+.rstmap{position:absolute;left:16px;bottom:24px;z-index:1000;min-height:48px;padding:0 18px;border-radius:99px;border:2px solid #13242e;background:#fff;color:#13242e;font:800 15px/1 inherit;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+body.full .rstmap{bottom:84px}
+.rstcard{display:block;width:100%;margin-top:8px;min-height:44px;border:2px solid #fff;border-radius:10px;background:transparent;color:#fff;font:700 15px/1.2 inherit}
 .fsgps{display:none;position:absolute;left:16px;bottom:24px;z-index:1000;min-height:48px;padding:0 16px;border-radius:99px;border:0;background:#d6127e;color:#fff;font:700 15px/1 inherit;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .srch{display:flex;gap:8px;padding:0 12px 8px}
 .srch input{flex:1;min-width:0;font:16px inherit;min-height:48px;padding:0 12px;border:2px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink)}
@@ -167,6 +170,7 @@ footer a{color:inherit}
   </dl>
   <div id="note"></div>
   <button id="bToDips" class="todips" type="button" hidden>この地点でDIPS通報の準備をする　→</button>
+  <button id="bReset" class="rstcard" type="button" hidden>↺ 判定をリセット</button>
 </section>
 
 <div class="years" role="group" aria-label="判定に使うDIDの年">
@@ -219,6 +223,7 @@ footer a{color:inherit}
   <button id="fsPill" class="fspill" type="button">未判定</button>
   <button id="bFsGps" class="fsgps">現在地で判定</button>
   <button id="bFull" class="fsbtn">⛶ 地図を全画面</button>
+  <button id="bReset2" class="rstmap" type="button" hidden>↺ リセット</button>
 </div>
 <p class="hint">地図をタップ、または住所や緯度経度の検索で、好きな地点を判定できます。赤いピンは指で動かすと、その場所で判定し直します。</p>
 
@@ -437,6 +442,22 @@ function showDetail() {
   setTimeout(() => $('card').scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
 }
 $('fsPill').addEventListener('click', showDetail);
+/* ---------- 判定のリセット ---------- */
+function resetJudge() {
+  if (watchId != null) $('bFollow').click();             // 追跡も止める
+  [gpsMk, pinMk, accC, edge].forEach(l => { if (l) map.removeLayer(l); });
+  gpsMk = pinMk = accC = edge = null; last = null; lastSrc = '';
+  map.closePopup();
+  const c = $('card'); c.className = 'card';
+  $('st').textContent = '未判定';
+  $('sub').textContent = 'リセットしました。現在地で判定するか、地図で判定したい場所をタップしてください';
+  ['dDist', 'dYears', 'dAir', 'dInd', 'dAcc', 'dPos', 'dTime'].forEach(id => { if ($(id)) $(id).textContent = '－'; });
+  $('zone').textContent = ''; $('oldyr').textContent = ''; $('note').textContent = '';
+  $('bToDips').hidden = $('bReset').hidden = $('bReset2').hidden = true;
+  $('srchRes').hidden = true; $('qSearch').value = '';
+}
+$('bReset').addEventListener('click', resetJudge);
+$('bReset2').addEventListener('click', resetJudge);
 
 let gpsMk = null, pinMk = null, accC = null, edge = null, lastSrc = '';
 const pinIcon = L.divIcon({className: '', iconSize: [34, 44], iconAnchor: [17, 42], popupAnchor: [0, -38],
@@ -595,7 +616,7 @@ async function run(lat, lon, acc, src) {
     }
   } catch (e) { $('dAir').textContent = '空域データを読み込めませんでした'; }
   $('oldyr').textContent = didId === CUR ? '' : yName(didId) + 'の区分で表示中';
-  $('bToDips').hidden = false;
+  $('bToDips').hidden = false; $('bReset').hidden = false; $('bReset2').hidden = false;
   drawPoint(lat, lon, acc, res);                        // 先に印を置いてから吹き出しを付ける
   const mk = src === 'GPS' ? gpsMk : pinMk;
   if (mk && !(src === 'GPS' && watchId != null)) {      // 追跡中は吹き出しを毎回開かない
