@@ -90,7 +90,9 @@ body.full{overflow:hidden}
 body.full .mapwrap{position:fixed;inset:0;z-index:1500;background:var(--bg)}
 body.full #map{position:absolute;inset:0;height:auto;min-height:0;margin:0;border-radius:0;border:0}
 body.full .fsgps{display:block}
-.rstmap{position:absolute;left:16px;bottom:24px;z-index:1000;min-height:48px;padding:0 18px;border-radius:99px;border:2px solid #13242e;background:#fff;color:#13242e;font:800 15px/1 inherit;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.rstmap{position:absolute;left:12px;bottom:20px;z-index:1000;min-height:58px;padding:0 22px;border-radius:99px;border:3px solid #fff;background:#f08a00;color:#fff;font:900 18px/1 inherit;letter-spacing:.04em;box-shadow:0 3px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:8px}
+.rstmap::before{content:"↺";font-size:24px;line-height:1}
+.rstmap:active{transform:translateY(1px)}
 body.full .rstmap{bottom:84px}
 .rstcard{display:block;width:100%;margin-top:8px;min-height:44px;border:2px solid #fff;border-radius:10px;background:transparent;color:#fff;font:700 15px/1.2 inherit}
 .fsgps{display:none;position:absolute;left:16px;bottom:24px;z-index:1000;min-height:48px;padding:0 16px;border-radius:99px;border:0;background:#d6127e;color:#fff;font:700 15px/1 inherit;box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -223,7 +225,7 @@ footer a{color:inherit}
   <button id="fsPill" class="fspill" type="button">未判定</button>
   <button id="bFsGps" class="fsgps">現在地で判定</button>
   <button id="bFull" class="fsbtn">⛶ 地図を全画面</button>
-  <button id="bReset2" class="rstmap" type="button" hidden>↺ リセット</button>
+  <button id="bReset2" class="rstmap" type="button" hidden>リセット</button>
 </div>
 <p class="hint">地図をタップ、または住所や緯度経度の検索で、好きな地点を判定できます。赤いピンは指で動かすと、その場所で判定し直します。</p>
 
@@ -455,6 +457,8 @@ function resetJudge() {
   $('zone').textContent = ''; $('oldyr').textContent = ''; $('note').textContent = '';
   $('bToDips').hidden = $('bReset').hidden = $('bReset2').hidden = true;
   $('srchRes').hidden = true; $('qSearch').value = '';
+  if (document.body.classList.contains('full')) setFull(false);
+  window.scrollTo({top: 0, behavior: 'smooth'});            // トップに戻る
 }
 $('bReset').addEventListener('click', resetJudge);
 $('bReset2').addEventListener('click', resetJudge);
