@@ -77,15 +77,18 @@ button:focus-visible{outline:3px solid #d6127e;outline-offset:2px}
 .tg input[type=checkbox]{width:22px;height:22px;accent-color:#d6127e}
 .tg .op{flex:1 1 140px}.tg .op input{flex:1;accent-color:#d6127e}
 @media(max-width:420px){.seg button{flex-direction:column;gap:2px;font-size:14px}}
-#map{flex:1;height:88vh;height:88svh;min-height:480px;margin:0 4px;border-radius:12px;border:1px solid var(--line)}
+#map{flex:1;height:76vh;height:76svh;min-height:440px;margin:0 4px;border-radius:12px;border:1px solid var(--line)}
 .mapwrap{position:relative}
 .fsbtn{position:absolute;right:16px;bottom:24px;z-index:1000;min-height:48px;padding:0 16px;border-radius:99px;border:0;background:#13242e;color:#fff;font:700 15px/1 inherit;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.fspill{display:none}
+.fspill{display:none;position:absolute;left:10px;right:10px;top:10px;z-index:1001;padding:8px 12px;border:0;border-radius:12px;color:#fff;background:var(--gry);font:800 17px/1.3 inherit;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+.fspill.show{display:block}
+.fspill small{display:block;font-size:13px;font-weight:600;opacity:.95}
+.fspill .more{float:right;font-size:13px;font-weight:700;background:rgba(255,255,255,.25);border-radius:99px;padding:2px 10px;margin-left:8px}
+.fspill.in{background:var(--red)}.fspill.out{background:var(--grn)}.fspill.near{background:var(--amb)}.fspill.ind{background:#1f5fa8}.fspill.ban{background:#5b2955}
+.pp .ppu{display:block;margin-top:6px;width:100%;min-height:36px;border:1.5px solid #13242e;border-radius:8px;background:#fff;color:#13242e;font-weight:700}
 body.full{overflow:hidden}
 body.full .mapwrap{position:fixed;inset:0;z-index:1500;background:var(--bg)}
 body.full #map{position:absolute;inset:0;height:auto;min-height:0;margin:0;border-radius:0;border:0}
-body.full .fspill{display:block;position:absolute;left:10px;right:10px;top:10px;z-index:1001;padding:8px 12px;border-radius:12px;color:#fff;background:var(--gry);font-weight:800;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-body.full .fspill.in{background:var(--red)}body.full .fspill.out{background:var(--grn)}body.full .fspill.near{background:var(--amb)}body.full .fspill.ind{background:#1f5fa8}body.full .fspill.ban{background:#5b2955}
 body.full .fsgps{display:block}
 .fsgps{display:none;position:absolute;left:16px;bottom:24px;z-index:1000;min-height:48px;padding:0 16px;border-radius:99px;border:0;background:#d6127e;color:#fff;font:700 15px/1 inherit;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .srch{display:flex;gap:8px;padding:0 12px 8px}
@@ -213,7 +216,7 @@ footer a{color:inherit}
 </div>
 <div class="mapwrap">
   <div id="map"></div>
-  <div id="fsPill" class="fspill">未判定</div>
+  <button id="fsPill" class="fspill" type="button">未判定</button>
   <button id="bFsGps" class="fsgps">現在地で判定</button>
   <button id="bFull" class="fsbtn">⛶ 地図を全画面</button>
 </div>
@@ -413,11 +416,27 @@ function setFull(on) {
 $('bFull').addEventListener('click', () => setFull(!document.body.classList.contains('full')));
 $('bFsGps').addEventListener('click', () => $('bGps').click());
 // 判定結果の札（色と文字）を全画面時の上部にも映す
+// 判定結果を地図の上部にも常に表示（タップで詳しい結果へ）
+let pillBusy = false;
 new MutationObserver(() => {
-  const c = $('card'), p = $('fsPill');
-  p.className = 'fspill ' + c.className.replace('card', '').trim();
-  p.textContent = $('st').textContent + ($('dDist').textContent !== '－' ? '　' + $('dDist').textContent : '');
+  if (pillBusy) return; pillBusy = true;
+  requestAnimationFrame(() => {
+    pillBusy = false;
+    const c = $('card'), p = $('fsPill'), st = $('st').textContent;
+    const judged = !/未判定|測位中/.test(st);
+    p.className = 'fspill ' + c.className.replace('card', '').trim() + (judged ? ' show' : '');
+    p.textContent = '';
+    const m = document.createElement('span'); m.className = 'more'; m.textContent = '詳細 ▲';
+    const sm = document.createElement('small');
+    sm.textContent = [$('dDist').textContent !== '－' ? 'DID：' + $('dDist').textContent : '', $('dAir').textContent !== '－' ? '空域：' + $('dAir').textContent : ''].filter(Boolean).join('／');
+    p.append(m, document.createTextNode(st), sm);
+  });
 }).observe($('card'), {subtree: true, childList: true, characterData: true, attributes: true});
+function showDetail() {
+  if (document.body.classList.contains('full')) setFull(false);
+  setTimeout(() => $('card').scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
+}
+$('fsPill').addEventListener('click', showDetail);
 
 let gpsMk = null, pinMk = null, accC = null, edge = null, lastSrc = '';
 const pinIcon = L.divIcon({className: '', iconSize: [34, 44], iconAnchor: [17, 42], popupAnchor: [0, -38],
@@ -577,7 +596,10 @@ async function run(lat, lon, acc, src) {
   } catch (e) { $('dAir').textContent = '空域データを読み込めませんでした'; }
   $('oldyr').textContent = didId === CUR ? '' : yName(didId) + 'の区分で表示中';
   $('bToDips').hidden = false;
-  if (src !== 'GPS' && pinMk) {
+  drawPoint(lat, lon, acc, res);                        // 先に印を置いてから吹き出しを付ける
+  const mk = src === 'GPS' ? gpsMk : pinMk;
+  if (mk && !(src === 'GPS' && watchId != null)) {      // 追跡中は吹き出しを毎回開かない
+    if (!mk.getPopup()) mk.bindPopup('', {autoPan: true, closeButton: true});
     const colors = {in: '#c8102e', out: '#1d7a46', near: '#b26a00', ind: '#1f5fa8', ban: '#5b2955'};
     const k = (card.className.split(' ')[1] || '');
     const box = document.createElement('div'); box.className = 'pp';
@@ -587,11 +609,12 @@ async function run(lat, lon, acc, src) {
     const w = document.createElement('div'); w.style.color = '#5b6b74'; w.style.fontSize = '12px'; w.textContent = src + '　' + lat.toFixed(5) + ', ' + lon.toFixed(5);
     const g = document.createElement('button'); g.type = 'button'; g.className = 'ppd'; g.textContent = 'この地点でDIPS通報の準備 →';
     g.addEventListener('click', goDips);
-    box.append(t, d, a, w, g);
-    pinMk.setPopupContent(box); pinMk.openPopup();
+    const u = document.createElement('button'); u.type = 'button'; u.className = 'ppu'; u.textContent = '判定結果の詳細を見る ▲';
+    u.addEventListener('click', showDetail);
+    box.append(t, d, a, w, u, g);
+    mk.setPopupContent(box); mk.openPopup();
   }
   if (didId !== CUR) $('note').textContent = '※' + yName(didId) + 'の区分で判定しています。現在の飛行許可の要否は' + yName(CUR) + '（現行）の区分で判断します。' + ($('note').textContent ? ' ' + $('note').textContent : '');
-  drawPoint(lat, lon, acc, res);
 }
 
 /* ---------- 年の切り替え ---------- */
